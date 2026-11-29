@@ -5,6 +5,26 @@ class MyNotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(title: const Text("Notifikasi Masuk")),
+      body: ListView(
+        padding: EdgeInsets.all(20),
+        children: [
+          Icon(Icons.notifications_active),
+
+          const SizedBox(height: 10),
+
+          Text("Judul Notifikasi masuk"),
+
+          const SizedBox(height: 7),
+
+          Text("Isi Notifikasi Masuk"),
+
+          const SizedBox(height: 7),
+
+          Text("Pesan tambahanan"),
+        ],
+      ),
+    );
   }
 }
