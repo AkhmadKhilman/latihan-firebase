@@ -15,8 +15,8 @@ class MyInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       leading: Icon(icon),
-      title: Text(title),
-      subtitle: Text(value),
+      title: Text(title, style: Theme.of(context).textTheme.bodyLarge),
+      subtitle: Text(value, style: Theme.of(context).textTheme.bodyMedium),
     );
   }
 }
