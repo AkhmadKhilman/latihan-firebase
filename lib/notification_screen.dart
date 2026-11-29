@@ -16,19 +16,31 @@ class MyNotificationScreen extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(20),
         children: [
-          Icon(Icons.notifications_active),
+          Icon(Icons.notifications_active, size: 70),
 
           const SizedBox(height: 10),
 
-          Text("Judul Notifikasi masuk"),
+          Text(data["title"]?.toString() ?? "Tidak ada judul pesan"),
 
           const SizedBox(height: 7),
 
-          Text("Isi Notifikasi Masuk"),
+          Text(data["body"]?.toString() ?? "Isi pesan tidak ada"),
+
+          const Divider(),
+
+          Text("Data Tambahan (data payload):"),
 
           const SizedBox(height: 7),
 
-          Text("Pesan tambahanan"),
+          if (extraData.isEmpty) const Text("Tidak ada data tambahan"),
+          ...extraData.entries.map(
+            (e) => Card(
+              child: ListTile(
+                title: Text(e.key),
+                subtitle: Text(e.value.toString()),
+              ),
+            ),
+          ),
         ],
       ),
     );
