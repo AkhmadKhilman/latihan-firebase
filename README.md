@@ -52,9 +52,9 @@ Untuk masuk ke dalam aplikasi, silakan gunakan akun percobaan berikut:
 
 ### 1. Antarmuka Utama Aplikasi
 
-|        Halaman Login         |    Halaman Dashboard & FCM Token     |
-| :--------------------------: | :----------------------------------: |
-| `![Login](assets/login.png)` | `![Dashboard](assets/dashboard.png)` |
+|                 Halaman Login                 |             Halaman Dashboard & FCM Token             |
+| :-------------------------------------------: | :---------------------------------------------------: |
+| `![Login](latihan-firebase/assets/login.png)` | `![Dashboard](latihan-firebase/assets/dashboard.png)` |
 
 ### 2. Hasil Pengujian Penerimaan Notifikasi (3 Skenario)
 
