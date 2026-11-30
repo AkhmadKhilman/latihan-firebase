@@ -4,10 +4,19 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:latihan_firebase/firebase_options.dart';
-import 'package:latihan_firebase/notification_screen.dart';
+import 'package:latihan_flutter_1/firebase_options.dart';
+import 'package:latihan_flutter_1/notification_screen.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+@pragma("vm:entry-point")
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  debugPrint("[FCM]: Pesan backgorund: ${message.messageId}");
+
+  debugPrint("[FCM]: Data: ${message.data}");
+}
 
 class NotificationService {
   NotificationService._();
@@ -121,13 +130,4 @@ class NotificationService {
       ...message.data,
     };
   }
-}
-
-@pragma("vm:entry-point")
-Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  debugPrint("[FCM]: Pesan backgorund: ${message.messageId}");
-
-  debugPrint("[FCM]: Data: ${message.data}");
 }
