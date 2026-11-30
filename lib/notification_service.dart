@@ -63,6 +63,13 @@ class NotificationService {
     });
 
     FirebaseMessaging.onMessage.listen(_showForegroundMessage);
+
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      debugPrint("[FCM] dibuka dari background");
+      _openDetail(_messageToMap(message));
+    });
+
+    
   }
 
   static void _openDetail(Map<String, dynamic> data) {
