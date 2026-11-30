@@ -1,6 +1,11 @@
+import 'dart:convert';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:latihan_firebase/notification_screen.dart';
+
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 class NotificationService {
   NotificationService._();
@@ -25,6 +30,23 @@ class NotificationService {
 
     debugPrint("[FCM] status izin: ${settings.authorizationStatus}");
 
-    
+    const androidInit = AndroidInitializationSettings("@mipmap/ic_launcher");
+    await _localNotif.initialize(
+      settings: const InitializationSettings(android: androidInit),
+
+      onDidReceiveNotificationResponse: (NotificationResponse response) {
+        if (response.payload != null) {
+          _openDetail(jsonDecode(response.payload!) as Map<String, dynamic>);
+        }
+      },
+    );
+  }
+
+  static void _openDetail(Map<String, dynamic> data) {
+    void push() {
+      navigatorKey.currentState?.push(
+        MaterialPageRoute(builder: (_) => MyNotificationScreen(data: data)),
+      );
+    }
   }
 }
