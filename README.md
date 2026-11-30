@@ -43,7 +43,7 @@ _(Tambahkan gambar screenshot aplikasi kamu di sini)_
 
 |        Halaman Login         |          Halaman Dashboard           |
 | :--------------------------: | :----------------------------------: |
-| `![Login](assets/login.png)` | `![Dashboard](assets/dashboard.png)` |
+| ![Login](assets/login.png) | ![Dashboard](assets/dashboard.png) |
 
 ## 🚀 Cara Instalasi dan Penggunaan (Untuk Developer)
 
