@@ -74,6 +74,12 @@ class NotificationService {
       debugPrint('[FCM] Dibuka dari kondisi MATI (terminated)');
       _openDetail(_messageToMap(initialMessage));
     }
+
+    final launchDetails = await _localNotif.getNotificationAppLaunchDetails();
+    final payload = launchDetails?.notificationResponse?.payload;
+    if ((launchDetails?.didNotificationLaunchApp ?? false) && payload != null) {
+      _openDetail(jsonDecode(payload) as Map<String, dynamic>);
+    }
   }
 
   static void _openDetail(Map<String, dynamic> data) {
