@@ -69,7 +69,11 @@ class NotificationService {
       _openDetail(_messageToMap(message));
     });
 
-    
+    final initialMessage = await _messaging.getInitialMessage();
+    if (initialMessage != null) {
+      debugPrint('[FCM] Dibuka dari kondisi MATI (terminated)');
+      _openDetail(_messageToMap(initialMessage));
+    }
   }
 
   static void _openDetail(Map<String, dynamic> data) {
