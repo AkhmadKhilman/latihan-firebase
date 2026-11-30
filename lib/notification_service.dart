@@ -45,6 +45,18 @@ class NotificationService {
           AndroidFlutterLocalNotificationsPlugin
         >()
         ?.createNotificationChannel(_channel);
+
+    try {
+      final token = await _messaging.getToken();
+
+      debugPrint("[FCM] TOKEN: $token");
+    } catch (e) {
+      debugPrint("[FCM] Gagal Mengambil token: $e");
+    }
+
+    _messaging.onTokenRefresh.listen((newToken) {
+      debugPrint("[FCM] TOKEN BARU: $newToken");
+    });
   }
 
   static void _openDetail(Map<String, dynamic> data) {
