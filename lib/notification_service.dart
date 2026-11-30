@@ -95,4 +95,12 @@ class NotificationService {
       payload: jsonEncode(_messageToMap(message)),
     );
   }
+
+  static Map<String, dynamic> _messageToMap(RemoteMessage message) {
+    return {
+      "title": message.notification?.title ?? "---",
+      "body": message.notification?.body ?? "---",
+      ...message.data,
+    };
+  }
 }
