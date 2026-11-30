@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:latihan_firebase/firebase_options.dart';
 import 'package:latihan_firebase/notification_screen.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -61,7 +62,7 @@ class NotificationService {
       debugPrint("[FCM] TOKEN BARU: $newToken");
     });
 
-    FirebaseMessaging.onMessage.listen(_showForegroundNotification);
+    FirebaseMessaging.onMessage.listen(_showForegroundMessage);
   }
 
   static void _openDetail(Map<String, dynamic> data) {
@@ -103,4 +104,13 @@ class NotificationService {
       ...message.data,
     };
   }
+}
+
+@pragma("vm:entry-point")
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  debugPrint("[FCM]: Pesan backgorund: ${message.messageId}");
+
+  debugPrint("[FCM]: Data: ${message.data}");
 }
