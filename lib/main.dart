@@ -342,6 +342,8 @@ class MyHomePage extends StatelessWidget {
                     ),
                   ),
 
+                  const SizedBox(height: 10),
+
                   MyFcmToken(),
                 ],
               ),

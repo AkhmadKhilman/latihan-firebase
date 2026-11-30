@@ -21,10 +21,11 @@ class MyFcmToken extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.all(20),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
                   "FCM Token",
-                  style: Theme.of(context).textTheme.titleLarge
+                  style: Theme.of(context).textTheme.titleMedium
                       ?.copyWith(fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
@@ -33,10 +34,10 @@ class MyFcmToken extends StatelessWidget {
 
                 SelectableText(
                   token,
-                  style: Theme.of(context).textTheme.titleSmall,
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
 
-                const SizedBox(height: 7),
+                const SizedBox(height: 10),
 
                 ElevatedButton(
                   onPressed: () {
@@ -48,6 +49,9 @@ class MyFcmToken extends StatelessWidget {
                       ),
                     );
                   },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white70
+                  ),
                   child: Row(
                     children: [
                       Icon(Icons.copy),
