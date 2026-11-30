@@ -52,9 +52,9 @@ Untuk masuk ke dalam aplikasi, silakan gunakan akun percobaan berikut:
 
 ### 1. Antarmuka Utama Aplikasi
 
-|                 Halaman Login                 |             Halaman Dashboard & FCM Token             |
-| :-------------------------------------------: | :---------------------------------------------------: |
-| `![Login](latihan-firebase/assets/login.png)` | `![Dashboard](latihan-firebase/assets/dashboard.png)` |
+|       Halaman Login        |   Halaman Dashboard & FCM Token    |
+| :------------------------: | :--------------------------------: |
+| ![Login](assets/login.png) | ![Dashboard](assets/dashboard.png) |
 
 ### 2. Hasil Pengujian Penerimaan Notifikasi (3 Skenario)
 
@@ -62,7 +62,7 @@ _(Ganti path gambar di bawah ini dengan file tangkap layar hasil pengujian kamu)
 
 |            1. Aplikasi Dibuka (_Foreground_)            |         2. Aplikasi Latar Belakang (_Background_)          |                3. Aplikasi Tertutup (_Terminated_)                |
 | :-----------------------------------------------------: | :--------------------------------------------------------: | :---------------------------------------------------------------: |
-|      `![Foreground](assets/notif_foreground.png)`       |       `![Background](assets/notif_background.jpeg)`        |           `![Terminated](assets/notif_terminated.jpeg)`           |
+|       ![Foreground](assets/notif_foreground.png)        |        ![Background](assets/notif_background.jpeg)         |            ![Terminated](assets/notif_terminated.jpeg)            |
 | _Pop-up notifikasi muncul saat aplikasi aktif di layar_ | _Notifikasi masuk di status bar saat aplikasi di-minimize_ | _Notifikasi tetap masuk meski aplikasi di-swipe dari Recent Apps_ |
 
 ## 🚀 Cara Instalasi dan Penggunaan (Untuk Developer)
