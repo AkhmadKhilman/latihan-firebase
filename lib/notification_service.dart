@@ -47,6 +47,7 @@ class NotificationService {
         ?.createNotificationChannel(_channel);
 
     try {
+      // ignore: deprecated_member_use
       final token = await _messaging.getToken();
 
       debugPrint("[FCM] TOKEN: $token");
@@ -54,6 +55,7 @@ class NotificationService {
       debugPrint("[FCM] Gagal Mengambil token: $e");
     }
 
+    // ignore: deprecated_member_use
     _messaging.onTokenRefresh.listen((newToken) {
       debugPrint("[FCM] TOKEN BARU: $newToken");
     });
