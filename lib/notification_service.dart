@@ -40,6 +40,11 @@ class NotificationService {
         }
       },
     );
+    await _localNotif
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(_channel);
   }
 
   static void _openDetail(Map<String, dynamic> data) {
