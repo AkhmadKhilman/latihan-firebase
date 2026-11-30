@@ -1,9 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:latihan_flutter_1/fcm_token_widget.dart';
-import 'package:latihan_flutter_1/firebase_options.dart';
-import 'package:latihan_flutter_1/info_widget.dart';
+import 'package:latihan_firebase/fcm_token_widget.dart';
+import 'package:latihan_firebase/firebase_options.dart';
+import 'package:latihan_firebase/info_widget.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
