@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -59,13 +60,39 @@ class NotificationService {
     _messaging.onTokenRefresh.listen((newToken) {
       debugPrint("[FCM] TOKEN BARU: $newToken");
     });
+
+    FirebaseMessaging.onMessage.listen(_showForegroundNotification);
   }
 
   static void _openDetail(Map<String, dynamic> data) {
+    // ignore: unused_element
     void push() {
       navigatorKey.currentState?.push(
         MaterialPageRoute(builder: (_) => MyNotificationScreen(data: data)),
       );
     }
+  }
+
+  static Future<void> _showForegroundMessage(RemoteMessage message) async {
+    debugPrint("[FCM] Pesan foreground: ${message.notification?.title}");
+    final notification = message.notification;
+    if (notification == null) return;
+
+    await _localNotif.show(
+      id: notification.hashCode,
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channel.id,
+          _channel.name,
+          channelDescription: _channel.description,
+          importance: Importance.max,
+          priority: Priority.high,
+          icon: "@mipmap/ic_launcher",
+        ),
+      ),
+      payload: jsonEncode(_messageToMap(message)),
+    );
   }
 }
