@@ -1,38 +1,84 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:latihan_flutter_1/api/api_service.dart';
 
-class MyNotificationScreen extends StatelessWidget {
+/// Halaman yang dibuka ketika notifikasi di-klik
+/// (dari notifikasi push maupun dari Kotak Masuk).
+class MyNotificationScreen extends StatefulWidget {
+  final Map<String, dynamic> data;
+
   const MyNotificationScreen({super.key, required this.data});
 
-  final Map<String, dynamic> data;
+  @override
+  State<MyNotificationScreen> createState() => _NotificationDetailScreenState();
+}
+
+class _NotificationDetailScreenState extends State<MyNotificationScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _markAsRead();
+  }
+
+  /// [Materi 9] Backend mengirim "notification_id" di data payload.
+  /// Jika ada, beri tahu backend bahwa notifikasi ini sudah dibaca.
+  Future<void> _markAsRead() async {
+    final id = int.tryParse(widget.data['notification_id']?.toString() ?? '');
+    if (id == null) return; // notifikasi dari Postman/Firebase Console
+    // Jika app dibuka dari kondisi MATI, sesi login Firebase mungkin belum
+    // dipulihkan. Tunggu sebentar (maks. 5 detik) sampai user tersedia.
+    if (FirebaseAuth.instance.currentUser == null) {
+      await FirebaseAuth.instance
+          .authStateChanges()
+          .firstWhere((user) => user != null)
+          .timeout(const Duration(seconds: 5), onTimeout: () => null);
+    }
+    try {
+      await ApiService.markAsRead(id);
+    } on ApiException catch (e) {
+      debugPrint('[API] Gagal menandai dibaca: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final data = widget.data;
+    // Pisahkan title, body & notification_id dari data tambahan
     final extraData = Map<String, dynamic>.from(data)
-      ..remove("title")
-      ..remove("body");
+      ..remove('title')
+      ..remove('body')
+      ..remove('notification_id');
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Notifikasi Masuk")),
+      appBar: AppBar(title: const Text('Detail Notifikasi')),
       body: ListView(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
         children: [
-          Icon(Icons.notifications_active, size: 70),
+          const Icon(
+            Icons.notifications_active,
+            size: 80,
+            color: Colors.orange,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            data['title']?.toString() ?? '-',
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            data['body']?.toString() ?? '-',
+            style: const TextStyle(fontSize: 16),
+            textAlign: TextAlign.center,
+          ),
+          const Divider(height: 32),
 
-          const SizedBox(height: 10),
-
-          Text(data["title"]?.toString() ?? "Tidak ada judul pesan"),
-
-          const SizedBox(height: 7),
-
-          Text(data["body"]?.toString() ?? "Isi pesan tidak ada"),
-
-          const Divider(),
-
-          Text("Data Tambahan (data payload):"),
-
-          const SizedBox(height: 7),
-
-          if (extraData.isEmpty) const Text("Tidak ada data tambahan"),
+          const Text(
+            'Data tambahan (data payload):',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          if (extraData.isEmpty) const Text('Tidak ada data tambahan.'),
           ...extraData.entries.map(
             (e) => Card(
               child: ListTile(

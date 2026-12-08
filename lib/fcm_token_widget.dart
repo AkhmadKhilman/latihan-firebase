@@ -1,12 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/services.dart';
-import 'package:latihan_flutter_1/firebase_options.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:latihan_flutter_1/notification_service.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:latihan_flutter_1/screens/dashboard_screen.dart';
-
 
 class MyFcmToken extends StatelessWidget {
   const MyFcmToken({super.key});
