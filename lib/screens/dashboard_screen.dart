@@ -165,7 +165,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         Center(
           child: CircleAvatar(
             radius: 48,
-            backgroundImage: photo != null ? NetworkImage(photo) : null,
+            backgroundImage: photo != null ? AssetImage(photo) : null,
             child: photo == null
                 ? Text(
                     p.displayName[0].toUpperCase(),

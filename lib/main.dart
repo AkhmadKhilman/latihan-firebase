@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:latihan_flutter_1/fcm_token_widget.dart';
+// import 'package:latihan_flutter_1/fcm_token_widget.dart';
 import 'package:latihan_flutter_1/firebase_options.dart';
 import 'package:latihan_flutter_1/info_widget.dart';
 import 'package:latihan_flutter_1/notification_service.dart';
@@ -356,7 +356,7 @@ class MyHomePage extends StatelessWidget {
 
                   const SizedBox(height: 10),
 
-                  MyFcmToken(),
+                  // MyFcmToken(),
                 ],
               ),
             ),
