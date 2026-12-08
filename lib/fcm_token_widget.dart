@@ -1,6 +1,11 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:latihan_flutter_1/firebase_options.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:latihan_flutter_1/notification_service.dart';
+import 'package:latihan_flutter_1/screens/dashboard_screen.dart';
+
 
 class MyFcmToken extends StatelessWidget {
   const MyFcmToken({super.key});
@@ -15,6 +20,14 @@ class MyFcmToken extends StatelessWidget {
           return const CircularProgressIndicator();
         }
         final token = snapshot.data ?? "Token tidak ditemukan lagi";
+
+        if (snapshot.hasData) {
+          // [Materi 9] Dashboard baru yang terhubung ke backend API
+          return DashboardScreen(
+            key: ValueKey(snapshot.data!.uid), // ganti akun → layar baru
+            user: snapshot.data!,
+          );
+        }
 
         return Card(
           elevation: 3,
@@ -50,7 +63,7 @@ class MyFcmToken extends StatelessWidget {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white70
+                    backgroundColor: Colors.white70,
                   ),
                   child: Row(
                     children: [
