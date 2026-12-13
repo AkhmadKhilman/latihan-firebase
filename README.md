@@ -114,13 +114,6 @@ Pengujian pengiriman pesan dilakukan dari Web Admin menuju masing-masing perangk
 |   ![User 1](assets/bukti_user_1.jpeg)   |      ![User 2](assets/bukti_user_2.jpeg)      |   ![User 3](assets/bukti_user_3.jpeg)    |    ![User 4](assets/bukti_user_4.jpeg)    |
 | _Notifikasi masuk di HP Deny (`07:53`)_ |   _Notifikasi masuk di HP Azriel (`21:23`)_   | _Notifikasi masuk di HP Rafly (`20:38`)_ | _Notifikasi masuk di HP Raihan (`20:27`)_ |
 
-|    Respon Pengguna 5 (M. Ilham Muttaqiem)    | Respon Pengguna 6 (Rinda Danar Madanti)  | Respon Pengguna 7 (Ilham Budi Handika)  |          Pembaruan Riwayat di Web Admin          |
-| :------------------------------------------: | :--------------------------------------: | :-------------------------------------: | :----------------------------------------------: |
-|     ![User 5](assets/bukti_user_5.jpeg)      |   ![User 6](assets/bukti_user_6.jpeg)    |   ![User 7](assets/bukti_user_7.jpeg)   |      ![Riwayat Web](assets/web_history.png)      |
-| _Notifikasi masuk di HP Muttaqiem (`20:20`)_ | _Notifikasi masuk di HP Rinda (`20:19`)_ | _Notifikasi masuk di HP Budi (`21:45`)_ | _Status `1 ok` & indikator `Dibaca 1 / 1` aktif_ |
-
----
-
 ## 🚀 Cara Instalasi dan Penggunaan (Untuk Developer)
 
 Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal kamu.
