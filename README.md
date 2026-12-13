@@ -10,13 +10,13 @@ Aplikasi ini mendemonstrasikan alur autentikasi pengguna (Login & Logout), manaj
 
 Jika kamu hanya ingin mencoba aplikasinya tanpa harus melakukan _compile_ kode sumbernya, kamu bisa langsung mengunduh file APK yang sudah jadi melalui halaman **Releases**.
 
-👉 [**Klik di sini untuk mengunduh APK terbaru**](https://github.com/AkhmadKhilman/latihan-firebase/releases/download/v.1.0.0/Dashboard.User.for.Notification.apk) _(Sesuaikan tautan ini dengan rilis terbaru, atau klik menu "Releases" di sebelah kanan halaman GitHub ini)_.
+👉 [**Klik di sini untuk mengunduh APK terbaru**](https://github.com/AkhmadKhilman/latihan-firebase/releases/download/v.1.0.0/Dashboard.User.for.Notification.apk)
 
 ---
 
 ## 🔑 Data Login
 
-Untuk masuk ke dalam aplikasi, silakan gunakan akun percobaan berikut (atau akun lain yang terdaftar di Firebase Authentication):
+Untuk masuk ke dalam aplikasi, silakan gunakan akun percobaan berikut:
 
 - **Email:** `usertesting@example.com`
 - **Password:** `user123`
@@ -103,7 +103,7 @@ Pengguna yang menginstal aplikasi dan melakukan login pada perangkat masing-masi
 |                   Data User Terdaftar Otomatis                   |                      Data Device Terdaftar Otomatis                      |
 | :--------------------------------------------------------------: | :----------------------------------------------------------------------: |
 |                ![Data User](assets/web_users.png)                |                  ![Data Device](assets/web_devices.png)                  |
-| _8 pengguna (termasuk 7 perangkat penguji) tercatat di database_ | _Setiap perangkat Android & FCM Token-nya terdaftar otomatis saat login_ |
+| _8 pengguna sudah termasuk 7 perangkat penguji tercatat di database_ | _Setiap perangkat Android & FCM Token-nya terdaftar otomatis saat login_ |
 
 ### 4. Pengujian Pengiriman Pesan ke 7 Perangkat Pengguna & Pembaruan Riwayat
 
