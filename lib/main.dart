@@ -1,13 +1,23 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+// import 'package:latihan_flutter_1/fcm_token_widget.dart';
 import 'package:latihan_flutter_1/firebase_options.dart';
+import 'package:latihan_flutter_1/info_widget.dart';
+import 'package:latihan_flutter_1/notification_service.dart';
+import 'package:latihan_flutter_1/screens/dashboard_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
   runApp(const MyApp());
+
+  await NotificationService.init();
 }
 
 class MyApp extends StatelessWidget {
@@ -59,7 +69,11 @@ class AuthenticationApp extends StatelessWidget {
         }
 
         if (snapshot.hasData) {
-          return MyHomePage(title: "Dashboard", user: snapshot.data!);
+          // [Materi 9] Dashboard baru yang terhubung ke backend API
+          return DashboardScreen(
+            key: ValueKey(snapshot.data!.uid), // ganti akun → layar baru
+            user: snapshot.data!,
+          );
         }
 
         return const MyLoginPage();
@@ -253,7 +267,7 @@ class MyHomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(title),
+        title: Text(title, style: Theme.of(context).textTheme.headlineMedium),
         actions: [
           IconButton(onPressed: _logout, icon: Icon(Icons.logout_outlined)),
         ],
@@ -270,7 +284,7 @@ class MyHomePage extends StatelessWidget {
                   CircleAvatar(
                     radius: 100,
                     backgroundColor: Colors.grey,
-                    backgroundImage: NetworkImage(user.photoURL!),
+                    backgroundImage: AssetImage(user.photoURL!),
                   ),
 
                   const SizedBox(height: 20),
@@ -281,52 +295,68 @@ class MyHomePage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(
-                            "UUID: ${user.uid}",
-                            style: Theme.of(context).textTheme.bodyMedium,
+                          MyInfo(
+                            icon: Icons.numbers,
+                            title: "UUID",
+                            value: user.uid,
                           ),
 
+                          // Text(
+                          //   "UUID: ${user.uid}",
+                          //   style: Theme.of(context).textTheme.bodyMedium,
+                          // ),
                           Divider(),
 
                           const SizedBox(height: 8),
 
-                          Text(
-                            "Nama: ${user.displayName ?? "Display name masih kosong"}",
-                            style: Theme.of(context).textTheme.bodyMedium,
+                          MyInfo(
+                            icon: Icons.person,
+                            title: "Nama",
+                            value: user.displayName ?? "Nama masih kosong",
                           ),
 
+                          // Text(
+                          //   "Nama: ${user.displayName ?? "Display name masih kosong"}",
+                          //   style: Theme.of(context).textTheme.bodyMedium,
+                          // ),
                           Divider(),
 
                           const SizedBox(height: 8),
 
-                          Text(
-                            "Email: ${user.email ?? "Email tidak ada"}",
-                            style: Theme.of(context).textTheme.bodyMedium,
+                          MyInfo(
+                            icon: Icons.mail,
+                            title: "Email",
+                            value: user.email ?? "Email tidak ada",
                           ),
 
+                          // Text(
+                          //   "Email: ${user.email ?? "Email tidak ada"}",
+                          //   style: Theme.of(context).textTheme.bodyMedium,
+                          // ),
                           Divider(),
 
                           const SizedBox(height: 8),
 
-                          Text(
-                            "Email Terverifikasi: ${user.emailVerified ? "Ya" : "Tidak"}",
-                            style: Theme.of(context).textTheme.bodyMedium,
+                          MyInfo(
+                            icon: Icons.date_range,
+                            title: "Terakhir Login",
+                            value: user.metadata.lastSignInTime.toString(),
                           ),
 
-                          Divider(),
+                          // Text(
+                          //   "Terakhir Login: ${user.metadata.lastSignInTime.toString()}",
+                          //   style: Theme.of(context).textTheme.bodyMedium,
+                          // ),
 
-                          const SizedBox(height: 8),
-
-                          Text(
-                            "Terakhir Login: ${user.metadata.lastSignInTime.toString()}",
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-
-                          Divider(),
+                          // Divider(),
                         ],
                       ),
                     ),
                   ),
+
+                  const SizedBox(height: 10),
+
+                  // MyFcmToken(),
                 ],
               ),
             ),
